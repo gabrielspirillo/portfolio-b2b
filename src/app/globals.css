@@ -1086,21 +1086,8 @@ html.lite .modal-focus {
   .sd-seg { transform: none !important; } .sd-dot { opacity: 0 !important; }
 }
 
-/* 3D character: scroll-driven shot + mesh/render comparison */
-@media (min-width: 1024px) {
-  .ch-film {
-    -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.35) 9%, #000 26%, #000 78%, transparent);
-    mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.35) 9%, #000 26%, #000 78%, transparent);
-  }
-}
-.ch-cap { opacity: 0; transform: translateY(14px); visibility: hidden; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
-.ch-cap.is-on { opacity: 1; transform: none; visibility: visible; transition: opacity 0.5s ease 0.15s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, visibility 0s; }
-.ch-bench { --cut: 50%; }
+/* 3D character: material close-ups */
+.ch-cap { opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s 0.2s; }
+.ch-cap.is-on { opacity: 1; visibility: visible; transition: opacity 0.5s ease 0.15s; }
 .ch-zoom { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; transition: transform 1.1s cubic-bezier(0.65, 0, 0.15, 1); }
-.ch-clay { clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
-.ch-line { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: #fff; outline: none; }
-.ch-line:focus-visible > span { outline: 2px solid #fff; outline-offset: 3px; }
-.ch-tag { position: absolute; bottom: 16px; padding: 6px 12px; border-radius: 99px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 12px; font-weight: 500; pointer-events: none; }
-.ch-tag-l { left: 16px; }
-.ch-tag-r { right: 16px; }
 @media (prefers-reduced-motion: reduce) { .ch-zoom, .ch-cap, .ch-cap.is-on { transition: none; } }
