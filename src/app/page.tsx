@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
 import { ServicesGrid } from "@/components/ServicesGrid";
+import { CharacterSection } from "@/components/CharacterSection";
 import { CaseStudies } from "@/components/CaseStudies";
 import { CollaborationSection } from "@/components/CollaborationSection";
 import { Testimonials } from "@/components/Testimonials";
@@ -24,6 +25,7 @@ export default function Home() {
         <EmberTicker />
         <AboutSection />
         <ServicesGrid />
+        <CharacterSection />
         <CaseStudies />
         <CollaborationSection />
         <Testimonials />

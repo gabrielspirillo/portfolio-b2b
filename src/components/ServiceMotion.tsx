@@ -1,6 +1,7 @@
 "use client";
 
 import { CSSProperties, ReactNode, useEffect, useRef } from "react";
+import { SoundScene } from "@/components/SoundScene";
 
 // CSS custom properties helper (delays, durations, heights)
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
@@ -288,44 +289,10 @@ export function DesignMotion() {
 }
 
 /* ------------------------------ 5. Sound ------------------------------ */
-const BARS = Array.from({ length: 36 }, (_, i) => {
-  const env = Math.sin((i / 35) * Math.PI); // louder in the middle
-  return {
-    h: (0.35 + env * 0.65 * (0.6 + 0.4 * Math.abs(Math.sin(i * 1.7)))).toFixed(2),
-    dur: (0.7 + ((i * 37) % 9) / 10).toFixed(2),
-    delay: (-((i * 53) % 13) / 10).toFixed(2),
-  };
-});
-
 export function SoundMotion() {
   return (
     <Stage glow={["#FF5A1F", "#3A3A3C"]}>
-      <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/10 px-2 py-0.5">
-        <span className="sm-pulse w-1.5 h-1.5 rounded-full bg-ember-500" />
-        <span className="text-[8px] font-medium text-white/70 tracking-wide">Master · −14 LUFS</span>
-      </div>
-
-      <div className="absolute inset-x-5 top-[22%] bottom-[22%] flex items-center justify-between">
-        {BARS.map((b, i) => (
-          <span
-            key={i}
-            className="sm-eq w-[3px] h-full rounded-full bg-ember-500"
-            style={v({ "--h": b.h, "--dur": `${b.dur}s`, "--d": `${b.delay}s`, transformOrigin: "center" })}
-          />
-        ))}
-      </div>
-
-      {/* Playhead sweep */}
-      <div className="absolute inset-x-5 top-[16%] bottom-[16%] overflow-hidden">
-        <span className="sm-playhead absolute top-0 bottom-0 left-0 w-full">
-          <span className="absolute top-0 bottom-0 left-0 w-px bg-white/80 shadow-[0_0_10px_2px_rgba(255,255,255,0.5)]" />
-        </span>
-      </div>
-
-      {/* Timeline */}
-      <div className="absolute inset-x-5 bottom-4 h-[3px] rounded-full bg-white/10 overflow-hidden">
-        <span className="sm-progress absolute inset-0 bg-white/60 rounded-full" />
-      </div>
+      <SoundScene compact />
     </Stage>
   );
 }

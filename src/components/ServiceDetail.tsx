@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode }
 import { useLanguage, useTx } from "@/lib/i18n";
 import { SERVICE_CONTENT } from "@/lib/services-content";
 import { Button } from "@/components/ui/Button";
+import { SoundScene } from "@/components/SoundScene";
 
 /* Opening a skill card: an animated scene per skill, then the story unfolds
    in sequence. Scenes are pure CSS (transform / opacity / stroke) on loop. */
@@ -332,79 +333,7 @@ function SceneDesign() {
   );
 }
 
-/* ---------------- 5. Sound: the mix gets balanced, then mastered ---------------- */
-const TRACKS = [
-  { n: "Kick", clips: [[0, 100]], c: "bg-ember-500/80", start: 82, end: 60 },
-  { n: "Bass", clips: [[0, 46], [52, 100]], c: "bg-ember-400/70", start: 30, end: 56 },
-  { n: "Synth", clips: [[12, 70], [76, 100]], c: "bg-white/35", start: 88, end: 48 },
-  { n: "Voz", clips: [[26, 62], [70, 96]], c: "bg-white/60", start: 22, end: 66 },
-];
-function SceneSound() {
-  const tx = useTx();
-  return (
-    <Fit w={560} h={320}>
-      {/* Arrangement */}
-      <div className="absolute left-5 top-5 bottom-5 w-[326px] rounded-2xl border border-white/[0.07] bg-black/40 overflow-hidden">
-        <div className="h-9 flex items-center gap-3 px-3.5 border-b border-white/[0.06]">
-          <span className="grid place-items-center w-5 h-5 rounded-full bg-ember-500">
-            <svg viewBox="0 0 10 10" className="w-2 h-2 ml-[1px]"><path d="M2 1.2l6.2 3.8L2 8.8z" fill="#fff" /></svg>
-          </span>
-          <span className="font-mono text-[11px] text-white/80 tabular-nums">124 BPM</span>
-          <span className="font-mono text-[11px] text-white/40">4/4</span>
-        </div>
-        <div className="absolute left-0 right-0 top-9 bottom-0">
-          {TRACKS.map((t, i) => (
-            <div key={t.n} className="absolute left-0 right-0 flex items-center border-b border-white/[0.05]" style={{ top: i * 61, height: 61 }}>
-              <span className="w-[54px] shrink-0 pl-3.5 text-[10px] font-semibold text-white/65">{t.n === "Voz" ? tx("Voz", "Vocal") : t.n}</span>
-              <span className="relative flex-1 h-[34px] mr-3">
-                {t.clips.map(([a, b]) => (
-                  <span key={a} className={`absolute inset-y-0 rounded-[5px] ${t.c}`} style={{ left: `${a}%`, width: `${b - a - 1}%` }}>
-                    <span className="absolute inset-x-1.5 top-1/2 h-px bg-black/30" />
-                  </span>
-                ))}
-              </span>
-            </div>
-          ))}
-          <span className="sd-head absolute top-0 bottom-0 left-[54px] w-px bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
-        </div>
-      </div>
-
-      {/* Mixer: faders move from unbalanced to balanced */}
-      <div className="absolute right-5 top-5 bottom-5 w-[190px] rounded-2xl border border-white/[0.07] bg-black/40 px-4 pt-3 pb-3 flex flex-col">
-        <Mono>{tx("Mezclador", "Mixer")}</Mono>
-        <div className="mt-3 flex-1 flex justify-between">
-          {TRACKS.map((t, i) => (
-            <div key={t.n} className="flex flex-col items-center gap-2">
-              <div className="relative w-[26px] flex-1 flex justify-center">
-                <span className="absolute inset-y-0 w-[3px] rounded-full bg-white/[0.08]" />
-                <span className="absolute bottom-0 right-0 w-[3px] h-full rounded-full overflow-hidden bg-white/[0.04]">
-                  <span className="sd-vu absolute inset-x-0 bottom-0 h-full origin-bottom bg-gradient-to-t from-ember-600 to-ember-300" style={css({ "--i": i })} />
-                </span>
-                <span
-                  className="sd-fader absolute left-1/2 -ml-[11px] w-[22px] h-[10px] rounded-[3px] bg-white shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
-                  style={css({ "--a": `${100 - t.start}%`, "--b": `${100 - t.end}%`, top: `${100 - t.start}%` })}
-                />
-              </div>
-              <span className="text-[9px] font-semibold text-white/55">{t.n === "Voz" ? tx("Voz", "Vox") : t.n}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 pt-3 border-t border-white/[0.07]">
-          <div className="flex items-baseline justify-between whitespace-nowrap">
-            <span className="text-[10px] text-white/45">Master</span>
-            <span className="relative font-mono text-[14px] font-bold tabular-nums">
-              <span className="sd-lufs-a text-white/55">−21 LUFS</span>
-              <span className="sd-lufs-b absolute right-0 top-0 text-white">−14 LUFS</span>
-            </span>
-          </div>
-          <span className="sd-lufs-b mt-1.5 flex items-center gap-1 text-[10px] font-semibold text-ember-400"><Ck className="w-2.5 h-2.5" />{tx("Listo para streaming", "Streaming ready")}</span>
-        </div>
-      </div>
-    </Fit>
-  );
-}
-
-const SCENES = [SceneWeb, SceneMobile, SceneAuto, SceneDesign, SceneSound];
+const SCENES = [SceneWeb, SceneMobile, SceneAuto, SceneDesign, SoundScene];
 
 /* Words rise in one after another; **bold** stays bold */
 function Reveal({ text, base = 0 }: { text: string; base?: number }) {
