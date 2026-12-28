@@ -13,7 +13,7 @@ const inter = Inter({
 
 const SITE = "https://gabrielpirillo.brandboost-ai.com";
 const TITLE = "Gabriel Pirillo | Full Stack Developer";
-const DESC = "De la idea a la app, en producción. Apps, plataformas web, mobile y automatización con IA para empresas.";
+const DESC = "Soluciones digitales para empresas: apps móviles, plataformas web, diseño gráfico y automatizaciones.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

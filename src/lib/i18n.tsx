@@ -189,9 +189,9 @@ const translations: Record<Language, Translations> = {
     // Brand / hero
     nav_cta: "Hablemos",
     nav_language: "Idioma",
-    hero_title_1: "De la idea a la app,",
-    hero_title_2: "en producción.",
-    hero_sub: "Apps, plataformas web, mobile y **automatización con IA** para empresas.",
+    hero_title_1: "Soluciones digitales",
+    hero_title_2: "para empresas.",
+    hero_sub: "Apps móviles, plataformas web, diseño gráfico y **automatizaciones**.",
     hero_secondary: "Ver proyectos",
     card_synex_desc: "Primera productora de eventos de electrónica 100% automatizada",
     card_bb_desc: "Agencia de IA y automatización",
@@ -200,7 +200,7 @@ const translations: Record<Language, Translations> = {
     proj_collab: "En colaboración con",
     collab_eyebrow: "Trabajemos juntos",
     edu_label: "Formación",
-    footer_tagline: "De la idea a la app, en producción.",
+    footer_tagline: "Soluciones digitales para empresas.",
 
     // Nav
     nav_services: "Servicios",
@@ -337,7 +337,7 @@ const translations: Record<Language, Translations> = {
     edu_eyebrow: "Estudios y certificaciones.",
     edu_relaciones: "Relaciones Comerciales Internacionales",
     contact_email_cta: "o escribime a gabriel.s.pirillo@gmail.com",
-    footer_desc: "Apps, plataformas web, mobile y automatización con IA para empresas.",
+    footer_desc: "Apps móviles, plataformas web, diseño gráfico y automatizaciones.",
     footer_help: "¿Cómo te puedo ayudar?",
     footer_serv: "Servicios",
     footer_proj: "Proyectos",
@@ -529,9 +529,9 @@ const translations: Record<Language, Translations> = {
     // Brand / hero
     nav_cta: "Let's talk",
     nav_language: "Language",
-    hero_title_1: "From idea to app,",
-    hero_title_2: "in production.",
-    hero_sub: "Apps, web platforms, mobile and **AI automation** for businesses.",
+    hero_title_1: "Digital solutions",
+    hero_title_2: "for businesses.",
+    hero_sub: "Mobile apps, web platforms, graphic design and **automations**.",
     hero_secondary: "See projects",
     card_synex_desc: "The first 100% automated electronic music events company",
     card_bb_desc: "AI & automation agency",
@@ -540,7 +540,7 @@ const translations: Record<Language, Translations> = {
     proj_collab: "In collaboration with",
     collab_eyebrow: "Work together",
     edu_label: "Education",
-    footer_tagline: "From idea to app, in production.",
+    footer_tagline: "Digital solutions for businesses.",
 
     // Nav
     nav_services: "Services",
@@ -677,7 +677,7 @@ const translations: Record<Language, Translations> = {
     edu_eyebrow: "Education and certifications.",
     edu_relaciones: "International Business Relations",
     contact_email_cta: "or email me at gabriel.s.pirillo@gmail.com",
-    footer_desc: "Apps, web platforms, mobile and AI automation for businesses.",
+    footer_desc: "Mobile apps, web platforms, graphic design and automations.",
     footer_help: "How can I help you?",
     footer_serv: "Services",
     footer_proj: "Projects",

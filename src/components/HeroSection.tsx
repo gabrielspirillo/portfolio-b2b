@@ -60,7 +60,7 @@ export function HeroSection() {
             <span className="relative z-10 text-white/70">Full Stack Developer</span>
           </div>
 
-          <h1 className="hero-element mt-8 text-[2.75rem] leading-[0.98] sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[4.25rem] font-bold tracking-[-0.055em] text-white">
+          <h1 className="hero-element mt-8 text-[clamp(1.9rem,9.8vw,2.75rem)] leading-[0.98] sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[4.25rem] font-bold tracking-[-0.055em] text-white">
             <span className="lg:whitespace-nowrap">{t("hero_title_1")}</span>
             <br />
             <span className="text-ember-gradient pr-1">{t("hero_title_2")}</span>
