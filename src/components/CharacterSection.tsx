@@ -3,19 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { rich } from "@/lib/rich";
 import { useLanguage } from "@/lib/i18n";
-import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-
-// Close-ups on the final render: focus point (%) and zoom. 0 is the whole image.
-const VIEWS = [
-  { x: 50, y: 50, z: 1 },
-  { x: 51, y: 41, z: 2.1 },
-  { x: 47, y: 23, z: 2.5 },
-  { x: 21, y: 63, z: 2.3 },
-  { x: 69, y: 85, z: 3.4 },
-  { x: 50, y: 37, z: 2.8 },
-  { x: 30, y: 10, z: 2.2 },
-];
 
 const COPY = {
   es: {
@@ -30,18 +18,6 @@ const COPY = {
     alt: "Soldado de SYNEX con casco, máscara de metal y ojos naranjas encendidos",
     play: "Reproducir animación",
     pause: "Pausar animación",
-    texTitle: "Cada superficie tiene su textura.",
-    texText: "Elegí un material para verlo de cerca.",
-    whole: "Ver completo",
-    materials: [
-      { name: "Metal", text: "La máscara está gastada: rayas finas, manchas y bordes más claros, donde el uso se llevó el acabado." },
-      { name: "Tela", text: "La funda del casco tiene una trama tejida que sigue la curva. Las costuras de las tiras tienen volumen propio." },
-      { name: "Goma", text: "La manguera está modelada anillo por anillo, con un acabado mate que apenas devuelve la luz." },
-      { name: "Bronce", text: "Perillas y remaches envejecidos: el único brillo cálido sobre el equipo negro." },
-      { name: "Luz", text: "Los ojos emiten luz propia y tiñen de naranja el interior del visor." },
-      { name: "Hormigón", text: "La pared del laboratorio tiene placas, manchas y el cartel de SYNEX en relieve, con sombras que lo cruzan." },
-    ],
-    cta: "Hablemos de tu personaje",
   },
   en: {
     eyebrow: "3D art",
@@ -55,18 +31,6 @@ const COPY = {
     alt: "SYNEX soldier with a helmet, a metal mask and glowing orange eyes",
     play: "Play animation",
     pause: "Pause animation",
-    texTitle: "Every surface has its own texture.",
-    texText: "Pick a material to see it up close.",
-    whole: "See it whole",
-    materials: [
-      { name: "Metal", text: "The mask is worn: fine scratches, stains and lighter edges where use took the finish off." },
-      { name: "Fabric", text: "The helmet cover has a woven texture that follows the curve. The stitching on the straps has its own volume." },
-      { name: "Rubber", text: "The hose is modeled ring by ring, with a matte finish that barely returns the light." },
-      { name: "Brass", text: "Aged knobs and rivets: the only warm shine on the black gear." },
-      { name: "Light", text: "The eyes emit their own light and tint the inside of the visor orange." },
-      { name: "Concrete", text: "The lab wall has panels, stains and the SYNEX sign in relief, with shadows falling across it." },
-    ],
-    cta: "Let's talk about your character",
   },
 };
 
@@ -131,64 +95,6 @@ function Caption({ title, text }: { title: string; text: string }) {
   );
 }
 
-function Materials() {
-  const { language } = useLanguage();
-  const c = COPY[language === "en" ? "en" : "es"];
-  const [view, setView] = useState(0);
-  const v = VIEWS[view];
-  // Keep the focus point centred without ever showing past the image edge
-  const shift = (p: number) => Math.min(0, Math.max(100 - v.z * 100, 50 - p * v.z));
-
-  return (
-    <div className="mt-20 md:mt-28 grid lg:grid-cols-[3fr_4fr] gap-x-16 gap-y-7 lg:items-center">
-      <div className="lg:col-start-2 lg:row-start-1 lg:self-end">
-        <h3 className="text-[1.75rem] md:text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-white">{c.texTitle}</h3>
-        <p className="mt-3 text-base md:text-lg leading-relaxed text-white/60">{c.texText}</p>
-      </div>
-
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-carbon-900 lg:row-span-2 lg:col-start-1 lg:row-start-1">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/soldado/render.webp" alt={c.alt} loading="lazy" decoding="async" className="ch-zoom" style={{ transform: `translate(${shift(v.x)}%, ${shift(v.y)}%) scale(${v.z})` }} />
-        <button
-          type="button"
-          onClick={() => setView(0)}
-          tabIndex={view ? 0 : -1}
-          aria-hidden={!view}
-          className={`absolute left-4 bottom-4 px-4 py-2.5 rounded-full bg-black/70 border border-white/20 text-[13px] font-medium text-white hover:bg-black/85 transition-opacity duration-300 ${view ? "" : "opacity-0 pointer-events-none"}`}
-        >
-          {c.whole}
-        </button>
-      </div>
-
-      <div className="lg:col-start-2 lg:row-start-2 lg:self-start">
-        <ul className="grid grid-cols-6 gap-1 sm:gap-3">
-          {c.materials.map((m, i) => {
-            const on = view === i + 1;
-            return (
-              <li key={m.name}>
-                <button type="button" aria-pressed={on} onClick={() => setView(on ? 0 : i + 1)} className="group/m w-full flex flex-col items-center gap-2.5 pt-1">
-                  <span
-                    aria-hidden="true"
-                    className={`w-12 h-12 md:w-16 md:h-16 rounded-full bg-cover transition-shadow duration-500 ${on ? "shadow-[0_0_0_2px_#000,0_0_0_4px_#FF5A1F]" : "shadow-[0_0_0_1px_rgba(255,255,255,0.18)] group-hover/m:shadow-[0_0_0_1px_rgba(255,255,255,0.6)]"}`}
-                    style={{ backgroundImage: `url(/soldado/m${i}.webp)` }}
-                  />
-                  <span className={`text-[11px] md:text-sm font-medium transition-colors duration-300 ${on ? "text-white" : "text-white/60 group-hover/m:text-white"}`}>{m.name}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="mt-6 grid" aria-live="polite">
-          {c.materials.map((m, i) => (
-            <p key={m.name} aria-hidden={view !== i + 1} className={`ch-cap [grid-area:1/1] text-base md:text-lg leading-relaxed text-white/75 ${view === i + 1 ? "is-on" : ""}`}>{m.text}</p>
-          ))}
-        </div>
-        <Button className="mt-6" href="https://wa.link/bdi66k" target="_blank" rel="noopener noreferrer">{c.cta}</Button>
-      </div>
-    </div>
-  );
-}
-
 export function CharacterSection() {
   const { language } = useLanguage();
   const c = COPY[language === "en" ? "en" : "es"];
@@ -214,8 +120,6 @@ export function CharacterSection() {
             <Caption title={c.video} text={c.videoText} />
           </figure>
         </div>
-
-        <Materials />
       </div>
     </section>
   );

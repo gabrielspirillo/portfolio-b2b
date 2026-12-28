@@ -1085,9 +1085,3 @@ html.lite .modal-focus {
 @media (prefers-reduced-motion: reduce) {
   .sd-seg { transform: none !important; } .sd-dot { opacity: 0 !important; }
 }
-
-/* 3D character: material close-ups */
-.ch-cap { opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0s 0.2s; }
-.ch-cap.is-on { opacity: 1; visibility: visible; transition: opacity 0.5s ease 0.15s; }
-.ch-zoom { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; transition: transform 1.1s cubic-bezier(0.65, 0, 0.15, 1); }
-@media (prefers-reduced-motion: reduce) { .ch-zoom, .ch-cap, .ch-cap.is-on { transition: none; } }
