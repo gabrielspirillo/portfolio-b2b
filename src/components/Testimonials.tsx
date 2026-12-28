@@ -16,7 +16,7 @@ export function Testimonials() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
 
-  const reviews = [1, 2, 3, 4, 5, 6].map((n) => ({
+  const reviews = [1, 7, 2, 3, 4, 5, 6].map((n) => ({
     name: t(`test_${n}_name`),
     role: t(`test_${n}_role`),
     text: t(`test_${n}_text`),

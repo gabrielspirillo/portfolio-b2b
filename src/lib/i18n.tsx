@@ -325,6 +325,10 @@ const translations: Record<Language, Translations> = {
     test_6_role: "Comidas Bracamonte",
     test_6_text: "Implementar IA ha sido **un antes y un después**. La gestión de pedidos y cambios semanales vuela sin intervención humana y sin errores. Gran profesional.",
 
+    test_7_name: "Rut Oliva 🇪🇸",
+    test_7_role: "Directora de Nextway",
+    test_7_text: "Gabriel es un profesional que destaca por su **actitud positiva y su energía**. Creativo y siempre disponible para reunirse y hacer ajustes. Le deseamos mucha suerte en sus próximos proyectos.",
+
     // Contact
     contact_title_1: "Demos el primer paso.",
     contact_desc: "Contame qué necesitás y te respondo con una **propuesta concreta**. Sin compromiso.",
@@ -666,6 +670,10 @@ const translations: Record<Language, Translations> = {
     test_6_name: "Sergio J. 🇪🇸",
     test_6_role: "Bracamonte Meals",
     test_6_text: "Implementing AI has been **a turning point**. Weekly orders and changes now run without human intervention. Great professional.",
+
+    test_7_name: "Rut Oliva 🇪🇸",
+    test_7_role: "Director, Nextway",
+    test_7_text: "Gabriel is a professional who stands out for his **positive attitude and energy**. Creative and always available to meet and make adjustments. We wish him the best of luck in his next projects.",
 
     // Contact
     contact_title_1: "Let's take the first step.",
