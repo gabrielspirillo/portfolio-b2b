@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 const SITE = "https://gabrielpirillo.brandboost-ai.com";
-const TITLE = "Gabriel Pirillo | Full Stack Developer";
+const TITLE = "Gabriel Pirillo | Full Stack";
 const DESC = "Soluciones digitales para empresas: apps móviles, plataformas web, diseño gráfico y automatizaciones.";
 
 export const metadata: Metadata = {

@@ -15,6 +15,11 @@ const SOCIAL = [
   { label: "Instagram", href: "https://www.instagram.com/salvatto_ofc/", handle: "@salvatto_ofc", path: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" },
 ];
 
+const CERTS = [
+  { key: "cert_ibm", viewBox: "0 7.1 22.4 9.8", size: "h-[18px] md:h-5", path: "M16.21 8.13l-.216-.624h-3.56v.624zm.413 1.19l-.216-.623h-3.973v.624zm2.65 7.147h3.107v-.624h-3.108zm0-1.192h3.107v-.623h-3.108zm0-1.19h1.864v-.624h-1.865zm0-1.191h1.864v-.624h-1.865zm0-1.191h1.864v-.624h-3.555l-.175.504-.175-.504h-3.555v.624h1.865v-.574l.2.574h3.33l.2-.574zm1.864-1.815h-3.142l-.217.624h3.359zm-7.46 3.006h1.865v-.624h-1.865zm0 1.19h1.865v-.623h-1.865zm-1.243 1.191h3.108v-.623h-3.108zm0 1.192h3.108v-.624h-3.108zm6.386-8.961l-.216.624h3.776v-.624zm-.629 1.815h4.19v-.624h-3.974zm-4.514 1.19h3.359l-.216-.623h-3.143zm2.482 2.383h2.496l.218-.624h-2.932zm.417 1.19h1.662l.218-.623h-2.098zm.416 1.191h.83l.218-.623h-1.266zm.414 1.192l.217-.624h-.432zm-12.433-.006l4.578.006c.622 0 1.18-.237 1.602-.624h-6.18zm4.86-3v.624h2.092c0-.216-.03-.425-.083-.624zm-3.616.624h1.865v-.624H6.217zm3.617-3.573h2.008c.053-.199.083-.408.083-.624H9.834zm-3.617 0h1.865v-.624H6.217zM9.55 7.507H4.973v.624h6.18a2.36 2.36 0 00-1.602-.624zm2.056 1.191H4.973v.624h6.884a2.382 2.382 0 00-.25-.624zm-5.39 2.382v.624h4.87c.207-.176.382-.387.519-.624zm4.87 1.191h-4.87v.624h5.389a2.39 2.39 0 00-.519-.624zm-6.114 3.006h6.634c.11-.193.196-.402.25-.624H4.973zM0 8.13h4.352v-.624H0zm0 1.191h4.352v-.624H0zm1.243 1.191h1.865v-.624H1.243zm0 1.191h1.865v-.624H1.243zm0 1.19h1.865v-.623H1.243zm0 1.192h1.865v-.624H1.243zM0 15.276h4.352v-.623H0zm0 1.192h4.352v-.624H0Z" },
+  { key: "cert_sec", viewBox: "148 135 346 365", size: "h-7 md:h-8", path: "M148 185L214 155V437L148 400ZM253 146C310 132 400 135 494 185V400L320 499L253 460V385L320 424L428 361V225C375 202 310 198 253 212Z" },
+];
+
 function SocialIcon({ path, className = "" }: { path: string; className?: string }) {
   return <svg viewBox="0 0 24 24" className={className} fill="currentColor"><path d={path} /></svg>;
 }
@@ -49,7 +54,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section id="about" data-anim ref={containerRef} className="relative w-full px-5 pt-32 pb-24 md:pt-40 md:pb-32 lg:min-h-[100svh] lg:flex lg:items-center">
+    <section id="about" data-anim ref={containerRef} className="relative w-full px-5 pt-28 pb-24 md:pt-36 md:pb-28 lg:min-h-[100svh] lg:flex lg:items-center">
       <div className="w-full max-w-6xl mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-16 lg:gap-10 items-center">
         {/* Copy */}
         <div className="flex flex-col items-start">
@@ -57,16 +62,16 @@ export function HeroSection() {
             <span className="relative z-10 text-ember-500 font-semibold">{"//"}</span>
             <span className="relative z-10 font-semibold text-white">Gabriel Pirillo</span>
             <span className="relative z-10 w-px h-4 bg-white/20" />
-            <span className="relative z-10 text-white/70">Full Stack Developer</span>
+            <span className="relative z-10 text-white/70">Full Stack</span>
           </div>
 
-          <h1 className="hero-element mt-8 text-[clamp(1.9rem,9.8vw,2.75rem)] leading-[0.98] sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[4.25rem] font-bold tracking-[-0.055em] text-white">
+          <h1 className="hero-element mt-6 md:mt-8 text-[clamp(1.9rem,9.8vw,2.75rem)] leading-[0.98] sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[4.25rem] font-bold tracking-[-0.055em] text-white">
             <span className="lg:whitespace-nowrap">{t("hero_title_1")}</span>
             <br />
             <span className="text-ember-gradient pr-1">{t("hero_title_2")}</span>
           </h1>
 
-          <div className="hero-element mt-10 flex items-center gap-6 md:gap-7">
+          <div className="hero-element mt-7 md:mt-8 flex items-center gap-6 md:gap-7">
             <div className="relative w-24 h-24 md:w-32 md:h-32 shrink-0 rounded-full p-[3px] bg-gradient-to-br from-ember-400 to-ember-700 shadow-[0_0_60px_-8px_rgba(255,90,31,0.75)]">
               <div
                 className="w-full h-full rounded-full overflow-hidden bg-carbon-800 relative"
@@ -88,7 +93,21 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="hero-element mt-10 flex flex-wrap items-center gap-3">
+          <a href="#education" onClick={playEarcon} className="hero-element group glass-blur mt-7 md:mt-8 grid grid-cols-2 rounded-[22px] w-full sm:w-auto">
+            {CERTS.map((x, i) => (
+              <span key={x.key} className={`relative z-10 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 px-4 py-4 md:px-5 ${i ? "border-l border-white/10" : ""}`}>
+                <span className="flex items-center h-7 md:h-8 shrink-0">
+                  <svg viewBox={x.viewBox} aria-hidden="true" fill="currentColor" className={`w-auto text-white ${x.size}`}><path d={x.path} /></svg>
+                </span>
+                <span>
+                  <span className="block text-[13px] md:text-sm font-semibold tracking-[-0.01em] leading-snug text-white">{t(x.key)}</span>
+                  <span className="mt-0.5 block text-xs md:text-[13px] text-white/60 group-hover:text-white/80 transition-colors duration-300">{t(`${x.key}_by`)}</span>
+                </span>
+              </span>
+            ))}
+          </a>
+
+          <div className="hero-element mt-7 md:mt-8 flex flex-wrap items-center gap-3">
             <Button href={WHATSAPP} target="_blank" rel="noopener noreferrer">{t("hero_cta")}</Button>
             <a
               href="#projects"
