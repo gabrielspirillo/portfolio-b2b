@@ -93,15 +93,15 @@ export function HeroSection() {
             </div>
           </div>
 
-          <a href="#education" onClick={playEarcon} className="hero-element group glass-blur mt-7 md:mt-8 grid grid-cols-2 rounded-[22px] w-full sm:w-auto">
+          <a href="#education" onClick={playEarcon} className="hero-element glass-blur mt-7 md:mt-8 grid grid-cols-2 rounded-[22px] w-full sm:w-auto">
             {CERTS.map((x, i) => (
               <span key={x.key} className={`relative z-10 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 px-4 py-4 md:px-5 ${i ? "border-l border-white/10" : ""}`}>
                 <span className="flex items-center h-7 md:h-8 shrink-0">
                   <svg viewBox={x.viewBox} aria-hidden="true" fill="currentColor" className={`w-auto text-white ${x.size}`}><path d={x.path} /></svg>
                 </span>
-                <span>
-                  <span className="block text-[13px] md:text-sm font-semibold tracking-[-0.01em] leading-snug text-white">{t(x.key)}</span>
-                  <span className="mt-0.5 block text-xs md:text-[13px] text-white/60 group-hover:text-white/80 transition-colors duration-300">{t(`${x.key}_by`)}</span>
+                <span className="text-[13px] md:text-sm font-semibold tracking-[-0.01em] leading-snug text-white">
+                  {x.key === "cert_ibm" && <span className="sr-only">IBM: </span>}
+                  {t(x.key)}
                 </span>
               </span>
             ))}
