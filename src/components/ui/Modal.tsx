@@ -4,13 +4,14 @@ import { ReactNode, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { useLanguage } from "@/lib/i18n";
+import { trackOpen } from "@/lib/metrics";
 
 /**
  * Dark liquid-glass dialog with animated open AND close: the parent's state is
  * only cleared (onClose) once the exit animation has finished.
  * Locks page scroll; closes on Esc, backdrop click or the close button.
  */
-export function Modal({ open, onClose, className = "", children }: { open: boolean; onClose: () => void; className?: string; children: ReactNode }) {
+export function Modal({ open, onClose, name, className = "", children }: { open: boolean; onClose: () => void; name: string; className?: string; children: ReactNode }) {
   const { t } = useLanguage();
   const backdropRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -75,6 +76,11 @@ export function Modal({ open, onClose, className = "", children }: { open: boole
       window.removeEventListener("keydown", onKey);
     };
   }, [open, requestClose]);
+
+  useEffect(() => {
+    if (open) return trackOpen(name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   if (!open) return null;
 

@@ -74,6 +74,9 @@ function Tag({ children }: { children: React.ReactNode }) {
   return <span className="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-medium text-white/60">{children}</span>;
 }
 
+// Fixed names for the metrics, the same in both languages
+const NAMES = ["Shopify Premium", "Symetria", "Gastroenterología San José", "Comidas Bracamonte", "Clínicas Nobel"];
+
 export function CaseStudies() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const { playEarcon } = useAudio();
@@ -151,27 +154,27 @@ export function CaseStudies() {
         ))}
       </div>
 
-      <Modal open={synexOpen} onClose={() => setSynexOpen(false)} className="max-w-3xl th-synex">
+      <Modal open={synexOpen} name="SYNEX" onClose={() => setSynexOpen(false)} className="max-w-3xl th-synex">
         {synexOpen && <SynexDetail />}
       </Modal>
 
-      <Modal open={fuOpen} onClose={() => setFuOpen(false)} className="max-w-3xl fl-modal">
+      <Modal open={fuOpen} name="Futura" onClose={() => setFuOpen(false)} className="max-w-3xl fl-modal">
         {fuOpen && <FuturaDetail />}
       </Modal>
 
-      <Modal open={rwOpen} onClose={() => setRwOpen(false)} className="max-w-3xl th-remax">
+      <Modal open={rwOpen} name="Realty Workspace" onClose={() => setRwOpen(false)} className="max-w-3xl th-remax">
         {rwOpen && <RealtyDetail />}
       </Modal>
 
-      <Modal open={sfOpen} onClose={() => setSfOpen(false)} className="max-w-3xl th-smile">
+      <Modal open={sfOpen} name="Smile Fast" onClose={() => setSfOpen(false)} className="max-w-3xl th-smile">
         {sfOpen && <SmileFastDetail />}
       </Modal>
 
-      <Modal open={finOpen} onClose={() => setFinOpen(false)} className="max-w-3xl">
+      <Modal open={finOpen} name="SYNEX Finanzas" onClose={() => setFinOpen(false)} className="max-w-3xl">
         {finOpen && <FinanzasDetail />}
       </Modal>
 
-      <Modal open={current !== null} onClose={() => setActive(null)} className="max-w-3xl">
+      <Modal open={current !== null} name={current ? NAMES[current.key - 1] : ""} onClose={() => setActive(null)} className="max-w-3xl">
         {current && (
           <>
             <span className="text-[13px] font-medium text-white/50">

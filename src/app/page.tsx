@@ -13,6 +13,7 @@ import { Footer } from "@/components/Footer";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { EmberTicker } from "@/components/EmberTicker";
+import { Metrics } from "@/components/Metrics";
 import { HowIWork } from "@/components/HowIWork";
 
 export default function Home() {
@@ -36,6 +37,7 @@ export default function Home() {
       </main>
       <Footer />
       <RevealOnScroll />
+      <Metrics />
     </div>
   );
 }

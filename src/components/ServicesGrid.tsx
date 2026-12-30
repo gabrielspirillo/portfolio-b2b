@@ -18,6 +18,8 @@ const ICONS: ReactNode[] = [
 ];
 const GRAPHICS = [<WebMotion key="w" />, <MobileMotion key="m" />, <AutomationMotion key="a" />, <DesignMotion key="d" />, <SoundMotion key="s" />];
 
+const NAMES = ["Servicio web", "Servicio apps", "Servicio automatización", "Servicio diseño", "Servicio sonido"];
+
 export function ServicesGrid() {
   const { playEarcon } = useAudio();
   const { t } = useLanguage();
@@ -87,7 +89,7 @@ export function ServicesGrid() {
         </div>
       </div>
 
-      <Modal open={active !== null} onClose={() => setActive(null)} className="max-w-3xl">
+      <Modal open={active !== null} name={active !== null ? NAMES[active] : ""} onClose={() => setActive(null)} className="max-w-3xl">
         {active !== null && <ServiceDetail key={active} i={active} title={services[active].title} eyebrow={t("services_eyebrow")} />}
       </Modal>
     </section>
